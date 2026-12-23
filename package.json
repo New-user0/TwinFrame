@@ -1,0 +1,32 @@
+{
+  "name": "twinframe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "cargo run --release --locked",
+    "build": "node scripts/wasm.js && tsc --noEmit && vite build && node scripts/build.js",
+    "test": "node scripts/wasm.js && cargo test --release --locked && cargo build --release --locked && node --test tests/*.test.js",
+    "test:browser": "node tests/browser.js",
+    "build:live": "node tests/live/build.js",
+    "test:live-checker": "node tests/live/preflight.js",
+    "package": "cargo build --locked --release && npm run build && node scripts/package.js"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/chrome": "0.3.10",
+    "@types/node": "25.9.13",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "1.95.0",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "ws": "8.23.4"
+  }
+}

@@ -1,0 +1,35 @@
+[package]
+name = "twinframe"
+version = "0.7.1"
+edition = "2021"
+default-run = "Twinframe"
+
+[[bin]]
+name = "Twinframe"
+path = "src/main.rs"
+
+[dependencies]
+raw-window-handle = "0.6.2"
+snow = { version = "=0.10.3", default-features=false, features=["use-curve25519","use-chacha20poly1305","use-blake2","use-getrandom"] }
+zeroize = "1"
+windows-sys = { version="0.61.2", features=["Win32_Security_Cryptography","Win32_Foundation","Win32_System_JobObjects","Win32_System_Threading","Win32_Security","Win32_UI_Shell","Win32_UI_WindowsAndMessaging","Win32_Graphics_Gdi","Win32_System_LibraryLoader"] }
+anyhow = "1"
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["rt-multi-thread","sync","time","macros","net","fs","io-util"] }
+rusqlite = {version = "0.32", features = ["bundled","backup"]}
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+rand = "0.8"
+base64 = "0.22"
+sha2 = "0.10"
+regex = "1"
+url = "2"
+if-addrs = "0.13"
+eframe = { version = "0.31", default-features = false, features = ["glow","default_fonts"] }
+rfd = "0.15"
+
+[profile.dev]
+debug = 0
+[profile.release]
+strip = true
+opt-level = 2

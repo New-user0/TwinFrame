@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" },
+  "name": "Twinframe Live Check",
+  "description": "Test Twinframe playback controls in already-open Netflix and JioHotstar tabs.",
+  "version": "0.12.0",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://*.netflix.com/*",
+    "https://*.hotstar.com/*",
+    "https://*.jiohotstar.com/*"
+  ],
+  "action": { "default_title": "Twinframe Live Check" },
+  "background": { "service_worker": "open.js" }
+}

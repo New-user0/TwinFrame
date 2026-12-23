@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Twinframe",
+  "version": "0.7.0",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; img-src 'self' data:; media-src blob:; connect-src ws: wss: http: https:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "minimum_chrome_version": "120",
+  "description": "A private watch party with synchronized video, chat and calls.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApFtThLKlhuzLGeElSKqlo5et6Q+EtL9pGBUWBnw9at4VTVVSYIVC3819TiGSBo33JQ6OO6Ftu07cZU7JMwHev7gAgpNes+30xzel8Au4ohKm6p94zA5+AYKKa1hwhnBq5YBMeaqHkr3VBT75sRlyHx2a4qa6SrWtJ85kmjS0Fzu27ra45fbhRA8CIJcQcmxJDG6Zv9gUQ4Ay4pErnkXRspysTlUfr/OX2kgnYaeWX403tGq8qnktOrZbOx+S8zHU8rx69DCv/BpaKP1bdKB/wvseXbQK1o2CyJjHvyidkLrlvKYP1EnBtDgjbEfxMVmzZAOscxq7U7NAtM1DLYbwYwIDAQAB",
+  "permissions": [
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.netflix.com/*",
+    "https://www.hotstar.com/*",
+    "https://www.jiohotstar.com/*",
+    "https://www.primevideo.com/*",
+    "https://www.sonyliv.com/*",
+    "https://youtube.com/*",
+    "https://netflix.com/*",
+    "https://hotstar.com/*",
+    "https://jiohotstar.com/*",
+    "https://primevideo.com/*",
+    "https://sonyliv.com/*",
+    "https://m.youtube.com/*",
+    "https://www.amazon.in/*",
+    "https://www.amazon.com/*",
+    "https://www.amazon.co.uk/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Open Twinframe"
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  }
+}

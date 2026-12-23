@@ -1,0 +1,15 @@
+[package]
+name="twinframe-channel"
+version="0.5.0"
+edition="2021"
+[lib]
+crate-type=["cdylib"]
+[dependencies]
+getrandom = "=0.4.4"
+snow = { version = "=0.10.3", default-features=false, features=["use-curve25519","use-chacha20poly1305","use-blake2","use-getrandom"] }
+zeroize = "1"
+[profile.release]
+opt-level="s"
+lto=true
+panic="abort"
+strip=true

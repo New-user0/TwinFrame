@@ -1,0 +1,57 @@
+name: Draft release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Match tag to Studio version
+        run: |
+          python3 - <<'PY'
+          import os, re, tomllib
+          with open('Cargo.toml', 'rb') as source:
+              version = tomllib.load(source)['package']['version']
+          if not re.fullmatch(r'\d+\.\d+\.\d+', version) or os.environ['GITHUB_REF_NAME'] != 'v' + version:
+              raise SystemExit('Expected a vMAJOR.MINOR.PATCH tag matching Cargo.toml')
+          PY
+  build:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Twinframe-Windows
+          path: packages
+      - name: Verify released files
+        working-directory: packages
+        run: sha256sum --strict --check SHA256SUMS.txt
+      - name: Create draft for maintainer review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: packages
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --title "Twinframe $GITHUB_REF_NAME" \
+            --notes "Hosts on Windows x64 should download Twinframe-Host.zip. Guests on Edge need only Twinframe-Extension.zip. See the [setup guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/setup.md) for other browser builds and connection options." \
+            --generate-notes Twinframe-Host.zip Twinframe-Extension.zip \
+            Twinframe-Chromium-Window.zip Twinframe-Firefox.zip Twinframe-Safari-Source.zip SHA256SUMS.txt

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Twinframe Live Check</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          16px/1.6 'Segoe UI',
+          sans-serif;
+        background: #12111a;
+        color: #f8f6fb;
+      }
+      body {
+        max-width: 730px;
+        padding: 40px 25px;
+        margin: auto;
+      }
+      h1 {
+        letter-spacing: -1px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0;
+      }
+      p {
+        color: #c3bfcf;
+      }
+      section {
+        border: 1px solid #3a3646;
+        background: #211e2c;
+        padding: 20px;
+        margin: 14px 0;
+        border-radius: 18px;
+      }
+      button {
+        font: inherit;
+        background: #ff9879;
+        color: #271211;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 8px 14px;
+        margin: 8px 5px 0 0;
+        border-radius: 10px;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      pre {
+        white-space: pre-wrap;
+        font:
+          14px/1.6 Consolas,
+          monospace;
+        color: #abdcc6;
+      }
+      small {
+        color: #afaaba;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Twinframe Live Check</h1>
+    <h2>Single-tab sync test · 0.12</h2>
+    <p>
+      Keep just one tab open per streaming service. Disconnect any active party, play a few seconds, wait
+      for any ads to finish, then pause. A muted test clip inside this page acts as the guest.
+    </p>
+    <p>
+      The sync test briefly plays the episode at your current volume and seeks forward and back. It
+      attempts to restore the starting point and play state. The service may update your viewing history.
+      Keep this tab open. The checker may briefly select a sleeping JioHotstar tab to wake it.
+    </p>
+    <video id="reference" hidden muted playsinline preload="auto" src="reference.webm"></video>
+    <section>
+      <h2>Netflix</h2>
+      <p>
+        Start with the read-only check while an episode plays normally. It never controls the video.
+        Pause before testing. The seek check selects Netflix, moves forward and tries to return to
+        the starting position. Leave Netflix visible until Live Check returns. If prompted, move the
+        mouse over the video without clicking. If the player ignores
+        the rewind, you may need to move back manually.
+      </p>
+      <button id="status" data-service="netflix">Read Netflix status</button>
+      <button id="netflix-sync" data-service="netflix">Test Netflix sync</button>
+      <button id="netflix-seek" data-service="netflix">Test Netflix seek only</button>
+      <pre id="netflix">Waiting</pre>
+    </section>
+    <section>
+      <h2>JioHotstar</h2>
+      <button id="hotstar-sync" data-service="hotstar">Check JioHotstar</button>
+      <pre id="hotstar">Waiting</pre>
+    </section>
+    <button id="both">Test sync on both</button> <button id="copy">Copy results</button>
+    <p>
+      <small
+        >Runs locally in this browser. The report omits titles, URLs, account details and video frames.
+        Twinframe relays the episode's controls to a local video and tests control in the other direction.
+        Cross-device networking and episode transitions require separate verification. Remove this
+        temporary extension when finished.</small
+      >
+    </p>
+    <script src="check.js"></script>
+  </body>
+</html>

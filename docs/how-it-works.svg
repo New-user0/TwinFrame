@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="478" viewBox="0 0 1120 478" role="img" aria-labelledby="title desc">
+  <title id="title">Twinframe watch party</title>
+  <desc id="desc">Two viewers see a sailboat cross a mountain lake in sync. The host sends an invitation and approves the guest. Each device plays its own video while the room shares playback timing.</desc>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #fff8ea }
+    .caption { font-size: 17px; fill: #bacdcf }
+    .heading { font-weight: 600; font-size: 22px }
+    .label { font-size: 14px; letter-spacing: 2px; font-weight: bold; fill: #9de2ce }
+    .gold { fill: #ffcf71 }
+    @media (prefers-reduced-motion: no-preference) {
+      .sail { animation: sail 12s ease-in-out infinite alternate }
+      .time { animation: time 12s ease-in-out infinite alternate }
+      .pulse { animation: pulse 2.4s linear infinite }
+    }
+    @keyframes sail { to { transform: translate(55px,-3px) } }
+    @keyframes time { to { transform: translateX(87px) } }
+    @keyframes pulse { from { stroke-dashoffset: 44 } to { stroke-dashoffset: 0 } }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#294867"/><stop offset=".48" stop-color="#c18083"/><stop offset=".8" stop-color="#ffb779"/><stop offset="1" stop-color="#ffdb94"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#ea9f79"/><stop offset=".43" stop-color="#628992"/><stop offset="1" stop-color="#14384b"/>
+    </linearGradient>
+    <clipPath id="screen"><rect width="420" height="246" rx="15"/></clipPath>
+    <clipPath id="track"><rect x="49" y="223" width="315" height="4" rx="2"/></clipPath>
+    <path id="pine" d="M0 -70 -10 -45 -5 -46 -14 -30 -8 -32 -18 -11 -4 -14 -4 1 4 1 4 -14 18 -11 8 -32 14 -30 5 -46 10 -45Z"/>
+    <g id="player">
+      <g clip-path="url(#screen)">
+        <rect width="420" height="147" fill="url(#sky)"/>
+        <path d="M0 63h77l19 3h42m108 -19h58l20 -5h96M190 81h-66" stroke="#ffdab5" opacity=".32" stroke-width="2"/>
+        <circle cx="228" cy="105" r="47" fill="#ffdb95" opacity=".18"/>
+        <circle cx="228" cy="105" r="34" fill="#fff1ba"/>
+        <path d="M0 95 53 74 92 104 157 74 200 112 220 121 266 96 291 107 365 59 420 87V151H0" fill="#855d72"/>
+        <path d="M0 49 57 85 80 80 137 119 155 112 219 146 312 99 323 102 420 52V151H0" fill="#444966"/>
+        <path d="M0 86 79 115 101 113 160 135 187 145H230L300 124 335 120 420 86V151H0" fill="#235065"/>
+        <rect y="146" width="420" height="65" fill="url(#lake)"/>
+        <path d="M204 148h48m-58 5h46m-25 5h48m-56 6h32m-42 6h29m3 7h16m-42 9h33m-14 8h29" stroke="#ffdb97" stroke-width="2" opacity=".86"/>
+        <path d="M0 130 89 154 168 161 0 165M420 117 350 144 267 156 420 163" fill="#163748"/>
+        <path d="M123 175h39m-68 9h53m135 -11h68m-98 14h50m-143 7h45" stroke="#b8e3df" opacity=".55"/>
+        <path d="M104 49q7 0 10 5 2 -6 10 -8m2 -9q6 0 8 4 2 -5 8 -6" stroke="#1d3647" stroke-width="2" fill="none"/>
+        <g class="sail">
+          <path d="M145 173h41l-6 6h-28z" fill="#112a39"/>
+          <path d="M166 171v-36l-19 36z" fill="#fff5cd"/>
+          <path d="M169 143v28h14z" fill="#ffbd67"/>
+          <path d="M155 182h25l-13 11z" fill="#ffdc9d" opacity=".45"/>
+        </g>
+        <g fill="#091f2c">
+      <use xlink:href="#pine" transform="translate(0 203) scale(1.19)"/>
+      <use xlink:href="#pine" transform="translate(10 201) scale(1.25)"/>
+      <use xlink:href="#pine" transform="translate(20 199) scale(0.90)"/>
+      <use xlink:href="#pine" transform="translate(30 197) scale(0.67)"/>
+      <use xlink:href="#pine" transform="translate(40 203) scale(0.81)"/>
+      <use xlink:href="#pine" transform="translate(50 201) scale(0.72)"/>
+      <use xlink:href="#pine" transform="translate(60 199) scale(0.33)"/>
+      <use xlink:href="#pine" transform="translate(70 197) scale(0.26)"/>
+      <use xlink:href="#pine" transform="translate(420 203) scale(1.36)"/>
+      <use xlink:href="#pine" transform="translate(411 201) scale(1.12)"/>
+      <use xlink:href="#pine" transform="translate(402 199) scale(0.77)"/>
+      <use xlink:href="#pine" transform="translate(393 197) scale(0.84)"/>
+      <use xlink:href="#pine" transform="translate(384 203) scale(0.89)"/>
+      <use xlink:href="#pine" transform="translate(375 201) scale(0.53)"/>
+      <use xlink:href="#pine" transform="translate(366 199) scale(0.31)"/>
+      <use xlink:href="#pine" transform="translate(357 197) scale(0.45)"/>
+          <path d="M0 165 114 197 151 205H257L420 172V246H0Z"/>
+        </g>
+        <rect y="204" width="420" height="42" fill="#091f2c"/>
+        <path d="M23 218v14m7 -14v14" stroke="#fff8ea" stroke-width="4"/>
+        <rect x="49" y="223" width="315" height="4" rx="2" fill="#365261"/>
+        <g clip-path="url(#track)"><path class="time" d="M-100 225H203" stroke="#ffcf71" stroke-width="4"/></g>
+        <circle class="time" cx="203" cy="225" r="6" fill="#ffcf71"/>
+        <path d="M382 223v-6h6m5 0h6v6m0 4v6h-6m-5 0h-6v-6" stroke="#f3ecdc" stroke-width="2" fill="none"/>
+      </g>
+      <rect width="420" height="246" rx="15" stroke="#fff" stroke-opacity=".25" fill="none"/>
+    </g>
+  </defs>
+  <rect width="1120" height="478" rx="22" fill="#10232c"/>
+  <text x="38" y="51" class="heading">Your screen</text>
+  <text x="458" y="50" text-anchor="end" class="label">HOST</text>
+  <text x="662" y="51" class="heading">Your friend’s screen</text>
+  <text x="1082" y="50" text-anchor="end" class="label">GUEST</text>
+  <use xlink:href="#player" x="38" y="74"/>
+  <use xlink:href="#player" x="662" y="74"/>
+  <path d="M459 184H661" stroke="#39505a" stroke-width="2"/>
+  <path class="pulse" d="M459 184H661" stroke="#9de2ce" stroke-dasharray="6 38" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="560" cy="184" r="35" fill="#183d41" stroke="#9de2ce" stroke-width="2"/>
+  <path d="M545 180a16 16 0 0 1 29 -5l1 -8m0 8 -8 -1m8 14a16 16 0 0 1 -29 5l-1 8m0 -8 8 1" stroke="#9de2ce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="560" y="249" text-anchor="middle" class="label">IN SYNC</text>
+  <path stroke="#39505a" d="M38 353H1082"/>
+  <g transform="translate(38 399)">
+    <text class="label gold">01</text><text x="37" class="heading">Send an invite</text>
+    <text y="34" class="caption">Create a room and share its code.</text>
+  </g>
+  <g transform="translate(405 399)">
+    <text class="label gold">02</text><text x="37" class="heading">Approve your friend</text>
+    <text y="34" class="caption">Match the characters in Studio.</text>
+  </g>
+  <g transform="translate(772 399)">
+    <text class="label gold">03</text><text x="37" class="heading">Press play</text>
+    <text y="34" class="caption">Each device plays its own video.</text>
+  </g>
+</svg>
